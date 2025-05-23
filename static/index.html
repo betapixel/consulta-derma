@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dermatology Appointment System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Dermatology Appointments</h1>
+    </header>
+
+    <main>
+        <section id="view-appointments">
+            <h2>Current Appointments</h2>
+            <table id="appointments-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Patient</th>
+                        <th>Doctor</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                        <th>Notes</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="appointments-tbody">
+                    <!-- Appointments will be loaded here by JavaScript -->
+                </tbody>
+            </table>
+            <p id="appointments-loading-message">Loading appointments...</p>
+        </section>
+
+        <hr>
+
+        <section id="book-appointment">
+            <h2>Book New Appointment</h2>
+            <form id="book-appointment-form">
+                <div>
+                    <label for="patient-select">Patient:</label>
+                    <select id="patient-select" name="patient_id" required>
+                        <option value="">Loading Patients...</option>
+                        <!-- Patients will be loaded here -->
+                        <option value="new">-- Add New Patient --</option>
+                    </select>
+                </div>
+                <div id="new-patient-fields" style="display:none;">
+                    <label for="new-patient-name">New Patient Name:</label>
+                    <input type="text" id="new-patient-name" name="new_patient_name">
+                    <label for="new-patient-email">New Patient Email:</label>
+                    <input type="email" id="new-patient-email" name="new_patient_email">
+                    <label for="new-patient-phone">New Patient Phone:</label>
+                    <input type="tel" id="new-patient-phone" name="new_patient_phone">
+                </div>
+
+                <div>
+                    <label for="doctor-select">Doctor:</label>
+                    <select id="doctor-select" name="doctor_id" required>
+                        <option value="">Loading Doctors...</option>
+                        <!-- Doctors will be loaded here -->
+                    </select>
+                </div>
+                <div>
+                    <label for="appointment-date">Date:</label>
+                    <input type="date" id="appointment-date" name="appointment_date" required>
+                </div>
+                <div>
+                    <label for="appointment-time">Time:</label>
+                    <input type="time" id="appointment-time" name="appointment_time" required>
+                </div>
+                <div>
+                    <label for="notes">Notes:</label>
+                    <textarea id="notes" name="notes"></textarea>
+                </div>
+                <button type="submit">Book Appointment</button>
+                <p id="booking-message"></p>
+            </form>
+        </section>
+
+        <hr>
+
+        <section id="manage-doctors">
+            <h2>Manage Doctors</h2>
+            <form id="add-doctor-form">
+                <h3>Add New Doctor</h3>
+                <div>
+                    <label for="doctor-name">Doctor Name:</label>
+                    <input type="text" id="doctor-name" name="name" required>
+                </div>
+                <div>
+                    <label for="doctor-specialty">Specialty:</label>
+                    <input type="text" id="doctor-specialty" name="specialty">
+                </div>
+                <button type="submit">Add Doctor</button>
+                <p id="doctor-message"></p>
+            </form>
+            <h3>Existing Doctors</h3>
+            <ul id="doctors-list">
+                <!-- Doctors will be listed here -->
+            </ul>
+             <p id="doctors-loading-message">Loading doctors...</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Dermatology Clinic</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
