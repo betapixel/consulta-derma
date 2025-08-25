@@ -1,0 +1,212 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400&display=swap');
+
+:root {
+    --primary-color: #ff00ff; /* Magenta Neón */
+    --secondary-color: #00ffff; /* Cyan Neón */
+    --background-color: #0a0a1a;
+    --text-color: #e0e0e0;
+    --dark-grey: #1a1a2a;
+    --glow-shadow-primary: 0 0 5px var(--primary-color), 0 0 10px var(--primary-color), 0 0 20px var(--primary-color);
+    --glow-shadow-secondary: 0 0 5px var(--secondary-color), 0 0 10px var(--secondary-color);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    overflow-x: hidden;
+}
+
+h1, h2, h3 {
+    font-family: 'Orbitron', sans-serif;
+    text-transform: uppercase;
+    color: var(--primary-color);
+    text-shadow: var(--glow-shadow-primary);
+}
+
+a {
+    color: var(--secondary-color);
+    text-decoration: none;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+a:hover {
+    color: var(--primary-color);
+    text-shadow: var(--glow-shadow-primary);
+}
+
+button {
+    font-family: 'Orbitron', sans-serif;
+    background-color: transparent;
+    border: 2px solid var(--secondary-color);
+    color: var(--secondary-color);
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: background-color 0.3s, box-shadow 0.3s;
+    text-transform: uppercase;
+}
+
+button:hover {
+    background-color: var(--secondary-color);
+    color: var(--background-color);
+    box-shadow: var(--glow-shadow-secondary);
+}
+
+.hero {
+    height: 100vh;
+    background: url('https://i.imgur.com/Im6rO2H.jpeg') no-repeat center center/cover;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    position: relative;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(10, 10, 26, 0.7); /* Dark overlay */
+    z-index: 1;
+}
+
+nav, .hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+nav {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+}
+
+nav #logo {
+    font-size: 2rem;
+    text-shadow: var(--glow-shadow-primary);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.hero-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-content h2 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    max-width: 600px;
+}
+
+main {
+    padding: 50px 5%;
+}
+
+section {
+    margin-bottom: 50px;
+}
+
+h2 {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.product-card {
+    background-color: var(--dark-grey);
+    border: 1px solid var(--primary-color);
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(255, 0, 255, 0.2);
+}
+
+.product-card::before {
+    content: '';
+    position: absolute;
+    left: var(--glow-x, 50%);
+    top: var(--glow-y, 50%);
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, var(--secondary-color) 0%, rgba(0, 255, 255, 0) 60%);
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+}
+
+.product-card:hover::before {
+    opacity: 0.1;
+}
+
+.product-card img {
+    max-width: 100%;
+    margin-bottom: 15px;
+    background-color: #fff;
+}
+
+.product-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.product-card p {
+    color: var(--secondary-color);
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+#about {
+    text-align: center;
+    max-width: 800px;
+    margin: 50px auto;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    background-color: var(--dark-grey);
+    border-top: 1px solid var(--secondary-color);
+}
+
+.social-links a {
+    margin: 0 10px;
+    font-size: 1.1rem;
+}
